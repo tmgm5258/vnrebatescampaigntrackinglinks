@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VnRebates × TMGM — Campaign & Tracking Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark-blue: #000B50;
+    --mid-blue: #2C5FAD;
+    --light-blue: #00B3EB;
+    --bright-blue: #22FFFF;
+    --bg: #f7f9fc;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --green: #00D930;
+    --red: #DF1737;
+    --yellow: #FF9D24;
+    --tag-utm: #dbeafe;
+    --tag-utm-text: #1e40af;
+    --tag-no-utm: #fef3c7;
+    --tag-no-utm-text: #92400e;
+    --tag-live: #d1fae5;
+    --tag-live-text: #065f46;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--mid-blue) 100%);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    color: white;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .header h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .header h1 span { color: var(--bright-blue); }
+  .header-meta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+  .header-meta-item {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+  .header-meta-item strong {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-bottom: 2px;
+  }
+  .badge-v1 {
+    background: var(--bright-blue);
+    color: var(--dark-blue);
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 0.25rem;
+  }
+  .section-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  /* Summary Cards */
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .summary-card {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .summary-card .number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--mid-blue);
+  }
+  .summary-card .label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  thead th {
+    background: var(--dark-blue);
+    color: white;
+    padding: 0.75rem 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  thead th:first-child { border-radius: 8px 0 0 0; }
+  thead th:last-child { border-radius: 0 8px 0 0; }
+  tbody td {
+    padding: 0.7rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:hover { background: #f0f4ff; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .url-cell {
+    word-break: break-all;
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+    color: var(--mid-blue);
+  }
+  .url-cell a {
+    color: var(--mid-blue);
+    text-decoration: none;
+  }
+  .url-cell a:hover { text-decoration: underline; }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  .tag-utm { background: var(--tag-utm); color: var(--tag-utm-text); }
+  .tag-no-utm { background: var(--tag-no-utm); color: var(--tag-no-utm-text); }
+  .tag-live { background: var(--tag-live); color: var(--tag-live-text); }
+  .tag-quest { background: #ede9fe; color: #5b21b6; }
+  .tag-airdrop { background: #fce7f3; color: #9d174d; }
+  .tag-listing { background: #e0e7ff; color: #3730a3; }
+  .tag-article { background: #f3f4f6; color: #374151; }
+
+  /* Tracking breakdown */
+  .tracking-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .tracking-box {
+    border-radius: 10px;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+  }
+  .tracking-box.with-utm {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+  }
+  .tracking-box.no-utm {
+    background: #fffbeb;
+    border-color: #fde68a;
+  }
+  .tracking-box h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .tracking-box ul {
+    list-style: none;
+    font-size: 0.82rem;
+  }
+  .tracking-box ul li {
+    padding: 0.3rem 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.08);
+  }
+  .tracking-box ul li:last-child { border-bottom: none; }
+
+  /* Questions */
+  .question-list {
+    list-style: none;
+    counter-reset: q;
+  }
+  .question-list li {
+    counter-increment: q;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    display: flex;
+    gap: 0.75rem;
+  }
+  .question-list li:last-child { border-bottom: none; }
+  .question-list li::before {
+    content: "Q" counter(q);
+    background: var(--mid-blue);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    height: fit-content;
+    flex-shrink: 0;
+  }
+
+  /* Email table */
+  .email-highlight { background: #fef3c7; }
+
+  /* Notes */
+  .note-box {
+    background: #f0f4ff;
+    border-left: 4px solid var(--mid-blue);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Tooltip */
+  .tooltip-wrap {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    border-bottom: 2px dotted var(--mid-blue);
+  }
+  .tooltip-wrap .tooltip-content {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    width: 420px;
+    background: var(--dark-blue);
+    color: white;
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.6;
+    box-shadow: 0 8px 24px rgba(0,11,80,0.25);
+    z-index: 100;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+  .tooltip-wrap .tooltip-content::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 24px;
+    border-width: 8px;
+    border-style: solid;
+    border-color: var(--dark-blue) transparent transparent transparent;
+  }
+  .tooltip-wrap:hover .tooltip-content {
+    visibility: visible;
+    opacity: 1;
+  }
+  .tooltip-content strong {
+    color: var(--bright-blue);
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tooltip-content ul {
+    list-style: disc;
+    padding-left: 1.1rem;
+    margin-top: 0.5rem;
+  }
+  .tooltip-content ul li {
+    padding: 0.15rem 0;
+  }
+
+  /* Tooltip variant for summary cards */
+  .summary-card .tooltip-wrap {
+    border-bottom: none;
+  }
+  .summary-card .tooltip-wrap::after {
+    content: 'ⓘ';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-size: 1rem;
+    color: #cc1042;
+    cursor: help;
+  }
+  .summary-card .tooltip-wrap .tooltip-content {
+    bottom: auto;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 340px;
+  }
+  .summary-card .tooltip-wrap .tooltip-content::after {
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-color: transparent transparent var(--dark-blue) transparent;
+  }
+
+  /* Tooltip icon for inline text (B section heading etc) */
+  .tooltip-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    border-radius: 50%;
+    background: #cc1042;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-style: normal;
+    margin-left: 6px;
+    vertical-align: middle;
+    cursor: help;
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 1rem; }
+    .tracking-split { grid-template-columns: 1fr; }
+    .summary-row { grid-template-columns: 1fr 1fr; }
+    table { font-size: 0.78rem; }
+  }
+
+  @media print {
+    body { padding: 0.5rem; }
+    .header { break-after: avoid; }
+    .section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>VnRebates × <span>TMGM</span></h1>
+        <p style="opacity:0.85; margin-top:0.25rem;">Campaign & Tracking Link Analysis</p>
+      </div>
+      <span class="badge-v1">V1 — Neutral</span>
+    </div>
+    <div class="header-meta">
+      <div class="header-meta-item">
+        <strong>Partnership Period</strong>
+        Oct 11, 2025 — Oct 11, 2026
+      </div>
+      <div class="header-meta-item">
+        <strong>Report Data Date</strong>
+        Feb 28, 2026
+      </div>
+      <div class="header-meta-item">
+        <strong>Prepared By</strong>
+        Lucas Ho
+      </div>
+      <div class="header-meta-item">
+        <strong>Source</strong>
+        VnRebates Partner Report CSV
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: Summary -->
+  <div class="section">
+    <div class="section-title">Overview</div>
+    <div class="section-subtitle">Summary of all campaign activity found in the partner report</div>
+    <div class="summary-row">
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">12–13</div>
+          <div class="label">Total Promotional Activities<br><small style="color:#6b7280">URL campaigns + email-only promos</small></div>
+          <span class="tooltip-content"><strong>How this is calculated</strong>8 unique campaigns with URLs + 1 brand article + 3–4 email-only promotions that have no matching campaign URL in the report. The range is 12–13 because one Dec email may or may not match an existing URL campaign.</span>
+        </span>
+      </div>
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">8</div>
+          <div class="label">Unique Campaigns with URLs<br><small style="color:#6b7280">+ 1 brand article</small></div>
+          <span class="tooltip-content"><strong>Breakdown</strong>4 Airdrop campaigns (Nov, Dec, Jan ×2) + 3 Quest campaigns (Jan–Feb) + 1 currently live Quest (Mar). Plus 1 brand review article about TMGM (Oct). Some campaigns have multiple URL types (quest page + listing page) but count as 1 campaign.</span>
+        </span>
+      </div>
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">3–4</div>
+          <div class="label">Email-Only Promotions<br><small style="color:#6b7280">No matching campaign URL</small></div>
+          <span class="tooltip-content"><strong>What this means</strong>These promotions appeared in email subject lines with specific reward amounts ($15, $25, $4,025, $52) but no matching campaign URL was found in the CSV data. They could be email-only promos, or campaigns with landing pages not documented in the report.</span>
+        </span>
+      </div>
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">1</div>
+          <div class="label">Currently Live Campaign</div>
+          <span class="tooltip-content"><strong>Source</strong>"Learn to trade, receive gifts instantly" — vnrebates.co/quests/hoc-trade-nhan-qua-ngay. Reported by Tran (VnRebates) via email in March 2026. This URL does not appear in the CSV data (which only covers up to Feb 28, 2026).</span>
+        </span>
+      </div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">11</div>
+          <div class="label">Total Campaign URLs<br><small style="color:#6b7280">2 with UTM · 9 without UTM</small></div>
+          <span class="tooltip-content"><strong>UTM Tracking</strong>Only 2 out of 11 URLs have UTM parameters (both using utm_campaign=airdrop-tmgm-12012026). The remaining 9 URLs have no UTM tracking detected. It's unclear whether these are tracked through a different mechanism on VnRebates' side.</span>
+        </span>
+      </div>
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">3</div>
+          <div class="label">URL Types Identified<br><small style="color:#6b7280">/campaign-airdrop/ · /quests/ · /campaign-listing/</small></div>
+          <span class="tooltip-content"><strong>URL patterns</strong><ul><li><strong>/campaign-airdrop/</strong> — Earlier format (Oct–Jan), task-based reward campaigns</li><li><strong>/quests/</strong> — Newer format (Jan onwards), gamified quest pages</li><li><strong>/campaign-listing/</strong> — Landing pages that correspond to active quest campaigns</li></ul></span>
+        </span>
+      </div>
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">19</div>
+          <div class="label">Marketing Emails Sent<br><small style="color:#6b7280">To 24,000+ traders</small></div>
+          <span class="tooltip-content"><strong>Email breakdown</strong>19 emails sent to VnRebates' 24,000+ subscriber list from Oct 2025 – Feb 2026. Not all emails are TMGM-specific — some promote other broker partners (FPMarkets, ICMarkets). Dec had the highest email impressions at 10,971.</span>
+        </span>
+      </div>
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">9,187</div>
+          <div class="label">Total PR Article Pageviews</div>
+          <span class="tooltip-content"><strong>Monthly trend</strong>Oct: 424 → Nov: 589 → Dec: 2,287 → Jan: 3,751 → Feb: 2,136. Strong growth from Oct to Jan, with January being the peak month. These pageviews come from 7 PR articles written by VnRebates about TMGM.</span>
+        </span>
+      </div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">2</div>
+          <div class="label">Domains Used by VnRebates<br><small style="color:#6b7280">vnrebates.co · vnrebates.io</small></div>
+          <span class="tooltip-content"><strong>Domain usage</strong><ul><li><strong>vnrebates.co</strong> — Main site for campaigns, articles, broker listings, and social content</li><li><strong>vnrebates.io</strong> — Used for Trading Academy courses and video courses (7 courses + 150 sub-links with TMGM logo sponsorship)</li></ul></span>
+        </span>
+      </div>
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">3</div>
+          <div class="label">Competitor Brokers in Emails<br><small style="color:#6b7280">FPMarkets · ICMarkets</small></div>
+          <span class="tooltip-content"><strong>Competitor mentions</strong>3 emails in the report promoted other brokers: FPMarkets $1,800 bonus (Nov), ICMarkets 100% deposit bonus (Nov), and a combined ICMarkets + FPMarkets experience email (Jan). This is normal for rebate platforms that partner with multiple brokers.</span>
+        </span>
+      </div>
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">435,205</div>
+          <div class="label">Total Impressions (All Services)</div>
+          <span class="tooltip-content"><strong>Impressions breakdown</strong>Sponsored videos: 210,734 (48%) · Social sharing: 78,411 (18%) · Banners: 40,078 (9%) · Broker logo: 31,848 (7%) · Broker listing: 23,815 (6%) · Email: 21,775 (5%) · Academy logo: 19,357 (4%) · PR articles: 9,187 (2%). Jan was the peak month at 159,993 total.</span>
+        </span>
+      </div>
+      <div class="summary-card">
+        <span class="tooltip-wrap">
+          <div class="number">98</div>
+          <div class="label">FTDs Delivered<br><small style="color:#6b7280">of 240 target (41%)</small></div>
+          <span class="tooltip-content"><strong>Monthly FTD trend</strong>Oct: 20 → Nov: 18 → Dec: 5 (dip) → Jan: 38 (peak) → Feb: 17. At 38% of time elapsed with 41% of target hit, VnRebates is slightly ahead of pace (106% relative to timeline). January spike likely driven by Lunar New Year campaigns.</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: All Campaigns Table -->
+  <div class="section">
+    <div class="section-title">All Campaign URLs Found</div>
+    <div class="section-subtitle">Every campaign-related URL extracted from the partner report, with tracking status</div>
+    <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Campaign Description</th>
+          <th>URL</th>
+          <th>URL Type</th>
+          <th>Month(s) Active</th>
+          <th>UTM Tracking</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>TMGM 2025 brand review article — "Redefining trusted forex trading"</td>
+          <td class="url-cell"><a href="https://vnrebates.co/tmgm-2025-tai-dinh-nghia-giao-dich-forex-uy-tin-nen-tang-va-dich-vu-vuot-troi.html" target="_blank">vnrebates.co/tmgm-2025-tai-dinh-nghia-giao-dich-forex-uy-tin-nen-tang-va-dich-vu-vuot-troi.html</a></td>
+          <td><span class="tag tag-article">Article</span></td>
+          <td>Oct</td>
+          <td><span class="tag tag-no-utm">No UTM</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Airdrop #4 Nov — "Trade TMGM enthusiastically, receive $25"</td>
+          <td class="url-cell"><a href="https://vnrebates.co/campaign-airdrop-4-thang-11-trade-tmgm-hang-say-nhan-ngay-25.html" target="_blank">vnrebates.co/campaign-airdrop-4-thang-11-trade-tmgm-hang-say-nhan-ngay-25.html</a></td>
+          <td><span class="tag tag-airdrop">Airdrop</span></td>
+          <td>Nov</td>
+          <td><span class="tag tag-no-utm">No UTM</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Airdrop #1 Dec — "Trade to receive $25 from TMGM"</td>
+          <td class="url-cell"><a href="https://vnrebates.co/campaign-airdrop-1-thang-12-trade-noal-nhan-ngay-25-tmgm.html" target="_blank">vnrebates.co/campaign-airdrop-1-thang-12-trade-noal-nhan-ngay-25-tmgm.html</a></td>
+          <td><span class="tag tag-airdrop">Airdrop</span></td>
+          <td>Dec</td>
+          <td><span class="tag tag-no-utm">No UTM</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Airdrop #3 Jan — URL slug references FPMarkets but UTM tag is TMGM</td>
+          <td class="url-cell"><a href="https://vnrebates.co/campaign-airdrop-3-thang-1-trade-thu-fpmarkets-rinh-ngay-20.html?%3Futm_campaign=airdrop-tmgm-12012026" target="_blank">vnrebates.co/campaign-airdrop-3-thang-1-trade-thu-fpmarkets-rinh-ngay-20.html?utm_campaign=airdrop-tmgm-12012026</a></td>
+          <td><span class="tag tag-airdrop">Airdrop</span></td>
+          <td>Jan</td>
+          <td><span class="tag tag-utm">UTM ✓</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Airdrop #2 Jan — "Open new account, get up to $15"</td>
+          <td class="url-cell"><a href="https://vnrebates.co/campaign-airdrop-2-thang-1-mo-tai-khoan-moi-hot-loc-toi-15.html?%3Futm_campaign=airdrop-tmgm-12012026" target="_blank">vnrebates.co/campaign-airdrop-2-thang-1-mo-tai-khoan-moi-hot-loc-toi-15.html?utm_campaign=airdrop-tmgm-12012026</a></td>
+          <td><span class="tag tag-airdrop">Airdrop</span></td>
+          <td>Jan</td>
+          <td><span class="tag tag-utm">UTM ✓</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Quest — "Experience TMGM, rewarded $20 instantly"</td>
+          <td class="url-cell"><a href="https://vnrebates.co/quests/trai-nghiem-san-tmgm-thuong-lien-tay-20" target="_blank">vnrebates.co/quests/trai-nghiem-san-tmgm-thuong-lien-tay-20</a></td>
+          <td><span class="tag tag-quest">Quest</span></td>
+          <td>Jan – Feb</td>
+          <td><span class="tag tag-no-utm">No UTM</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Quest — "Lunar New Year lì xì $22 from TMGM"</td>
+          <td class="url-cell"><a href="https://vnrebates.co/quests/xuan-nhu-y-nhan-li-xi-22-tu-tmgm" target="_blank">vnrebates.co/quests/xuan-nhu-y-nhan-li-xi-22-tu-tmgm</a></td>
+          <td><span class="tag tag-quest">Quest</span></td>
+          <td>Jan – Feb</td>
+          <td><span class="tag tag-no-utm">No UTM</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Quest — "Experience broker TMGM, receive attractive gifts"</td>
+          <td class="url-cell"><a href="https://vnrebates.co/quests/trai-nghiem-broker-tmgm-nhan-ngay-qua-tang-hap-dan" target="_blank">vnrebates.co/quests/trai-nghiem-broker-tmgm-nhan-ngay-qua-tang-hap-dan</a></td>
+          <td><span class="tag tag-quest">Quest</span></td>
+          <td>Jan – Feb</td>
+          <td><span class="tag tag-no-utm">No UTM</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Campaign Listing — Landing page for "Experience TMGM $20"</td>
+          <td class="url-cell"><a href="https://vnrebates.co/campaign-listing/trai-nghiem-san-tmgm-thuong-lien-tay-20" target="_blank">vnrebates.co/campaign-listing/trai-nghiem-san-tmgm-thuong-lien-tay-20</a></td>
+          <td><span class="tag tag-listing">Listing</span></td>
+          <td>Jan – Feb</td>
+          <td><span class="tag tag-no-utm">No UTM</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Campaign Listing — Landing page for "Lunar New Year lì xì $22"</td>
+          <td class="url-cell"><a href="https://vnrebates.co/campaign-listing/xuan-nhu-y-nhan-li-xi-22-tu-tmgm" target="_blank">vnrebates.co/campaign-listing/xuan-nhu-y-nhan-li-xi-22-tu-tmgm</a></td>
+          <td><span class="tag tag-listing">Listing</span></td>
+          <td>Feb</td>
+          <td><span class="tag tag-no-utm">No UTM</span></td>
+          <td>—</td>
+        </tr>
+        <tr style="background: #f0fdf4;">
+          <td>11</td>
+          <td>Quest — "Learn to trade, receive gifts instantly"</td>
+          <td class="url-cell"><a href="https://vnrebates.co/quests/hoc-trade-nhan-qua-ngay" target="_blank">vnrebates.co/quests/hoc-trade-nhan-qua-ngay</a></td>
+          <td><span class="tag tag-quest">Quest</span></td>
+          <td>Mar (current)</td>
+          <td><span class="tag tag-no-utm">No UTM</span></td>
+          <td><span class="tag tag-live">LIVE</span><br><small style="color:#6b7280; font-size:0.7rem;">Source: Reported by Tran (VnRebates) via email, not in CSV data</small></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- Section 3: Tracking Breakdown -->
+  <div class="section">
+    <div class="section-title">Tracking Breakdown</div>
+    <div class="section-subtitle">Campaigns grouped by whether UTM tracking parameters are present</div>
+    <div class="tracking-split">
+      <div class="tracking-box with-utm">
+        <h4 style="color: var(--tag-utm-text);">With UTM Tracking (2 URLs)</h4>
+        <p style="font-size:0.8rem; color:#6b7280; margin-bottom:0.5rem;">Both use: <code style="background:#dbeafe;padding:2px 6px;border-radius:4px;font-size:0.75rem;">utm_campaign=airdrop-tmgm-12012026</code></p>
+        <ul>
+          <li><strong>#4</strong> — Airdrop #3 Jan (URL slug references FPMarkets)</li>
+          <li><strong>#5</strong> — Airdrop #2 Jan ("Open new account, get $15")</li>
+        </ul>
+      </div>
+      <div class="tracking-box no-utm">
+        <h4 style="color: var(--tag-no-utm-text);">Without UTM Tracking (9 URLs)</h4>
+        <p style="font-size:0.8rem; color:#6b7280; margin-bottom:0.5rem;">No UTM parameters detected in the URLs</p>
+        <ul>
+          <li><strong>#1</strong> — TMGM brand review article (Oct)</li>
+          <li><strong>#2</strong> — Airdrop #4 Nov ($25)</li>
+          <li><strong>#3</strong> — Airdrop #1 Dec ($25)</li>
+          <li><strong>#6</strong> — Quest: Experience TMGM $20 (Jan–Feb)</li>
+          <li><strong>#7</strong> — Quest: Lunar New Year $22 (Jan–Feb)</li>
+          <li><strong>#8</strong> — Quest: Experience TMGM gifts (Jan–Feb)</li>
+          <li><strong>#9</strong> — Listing: Experience TMGM $20 (Jan–Feb)</li>
+          <li><strong>#10</strong> — Listing: Lunar New Year $22 (Feb)</li>
+          <li><strong>#11</strong> — Quest: Learn to trade (LIVE)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: URL Type Definitions -->
+  <div class="section">
+    <div class="section-title">URL Type Definitions</div>
+    <div class="section-subtitle">Three distinct URL patterns used by VnRebates for TMGM campaigns</div>
+    <table>
+      <thead>
+        <tr>
+          <th>URL Type</th>
+          <th>URL Pattern</th>
+          <th>Count</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag tag-airdrop">Airdrop</span></td>
+          <td class="url-cell">/campaign-airdrop-*</td>
+          <td>4</td>
+          <td>VnRebates' airdrop-style campaigns — users complete tasks (deposit + trade) to earn rewards. Appears to be VnRebates' own campaign mechanic.</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-quest">Quest</span></td>
+          <td class="url-cell">/quests/*</td>
+          <td>4</td>
+          <td>Gamified quest pages on VnRebates' platform — step-by-step tasks for users to complete. Used from Jan 2026 onwards. Currently live campaign also uses this format.</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-listing">Listing</span></td>
+          <td class="url-cell">/campaign-listing/*</td>
+          <td>2</td>
+          <td>Campaign landing pages — appear to be dedicated promotion pages that correspond to active quest campaigns.</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-article">Article</span></td>
+          <td class="url-cell">/*.html</td>
+          <td>1</td>
+          <td>Standard PR/review article about TMGM as a broker — not a campaign but a brand content piece.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Section 5: Email Marketing — TMGM mentions -->
+  <div class="section">
+    <div class="section-title">Email Marketing — Campaign References</div>
+    <div class="section-subtitle">19 emails sent to 24,000+ traders. Below are email titles that reference TMGM campaigns or promotions.</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Email Title (Vietnamese)</th>
+          <th>Translation / Context</th>
+          <th>Impressions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Oct</td>
+          <td>Nhận 15$ dịp 20/10 cho tất cả anh em trader VnRebates</td>
+          <td>Receive $15 on Oct 20 for all VnRebates traders</td>
+          <td>1,410</td>
+        </tr>
+        <tr>
+          <td>Oct</td>
+          <td>"Ting Ting" ngay 25$ cho 20 traders đầu tiên!</td>
+          <td>"Ting Ting" $25 for first 20 traders!</td>
+          <td>942</td>
+        </tr>
+        <tr>
+          <td>Dec</td>
+          <td>Trải nghiệm TMGM, rinh ngay 25$</td>
+          <td>Experience TMGM, grab $25 now</td>
+          <td>6,605</td>
+        </tr>
+        <tr>
+          <td>Jan</td>
+          <td>Trải nghiệm sàn xịn - nhận 52$</td>
+          <td>Experience premium broker — receive $52</td>
+          <td>75</td>
+        </tr>
+        <tr>
+          <td>Jan</td>
+          <td>Khảo sát traders nhận thưởng hấp dẫn</td>
+          <td>Trader survey — receive attractive rewards</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td>Nov</td>
+          <td>Sắc xanh trở lại, FP Markets có thưởng 1800$</td>
+          <td>FP Markets offers $1,800 bonus (mentions competitor)</td>
+          <td>339</td>
+        </tr>
+        <tr>
+          <td>Nov</td>
+          <td>Bonus 100% tiền nạp từ ICMarkets. Chớp ngay!</td>
+          <td>ICMarkets 100% deposit bonus (mentions competitor)</td>
+          <td>1,909</td>
+        </tr>
+        <tr>
+          <td>Jan</td>
+          <td>Trải nghiệm ICMarkets, FPMarkets</td>
+          <td>Experience ICMarkets, FPMarkets (mentions competitors)</td>
+          <td>617</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note-box">
+      <strong>Note:</strong> VnRebates sends emails promoting multiple brokers to their 24,000+ subscriber list. TMGM-specific campaign emails are mixed with emails for other broker partners (FPMarkets, ICMarkets).
+    </div>
+  </div>
+
+  <!-- Section 6: Full Campaign Reconciliation -->
+  <div class="section">
+    <div class="section-title">Full Campaign Reconciliation</div>
+    <div class="section-subtitle">Cross-referencing all promotional activities across campaign URLs and email marketing to identify the complete picture</div>
+
+    <h4 style="font-size:0.95rem; font-weight:700; color:var(--dark-blue); margin-bottom:0.75rem; margin-top:0.5rem;">A. Campaigns with URLs (8 unique campaigns + 1 brand article)</h4>
+    <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Campaign</th>
+          <th>Reward</th>
+          <th>Month(s)</th>
+          <th>URL Count</th>
+          <th>URL Types</th>
+          <th>UTM?</th>
+          <th>Matching Email?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A1</td>
+          <td>TMGM brand review article</td>
+          <td>—</td>
+          <td>Oct</td>
+          <td>1</td>
+          <td><span class="tag tag-article">Article</span></td>
+          <td><span class="tag tag-no-utm">No</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>A2</td>
+          <td>Airdrop — "Trade TMGM get $25"</td>
+          <td>$25</td>
+          <td>Nov</td>
+          <td>1</td>
+          <td><span class="tag tag-airdrop">Airdrop</span></td>
+          <td><span class="tag tag-no-utm">No</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>A3</td>
+          <td>Airdrop — "Trade to receive $25 TMGM"</td>
+          <td>$25</td>
+          <td>Dec</td>
+          <td>1</td>
+          <td><span class="tag tag-airdrop">Airdrop</span></td>
+          <td><span class="tag tag-no-utm">No</span></td>
+          <td>⚠️ Possible match: Dec email "Experience TMGM, grab $25"</td>
+        </tr>
+        <tr>
+          <td>A4</td>
+          <td>Airdrop — FPMarkets slug + TMGM UTM</td>
+          <td>$20</td>
+          <td>Jan</td>
+          <td>1</td>
+          <td><span class="tag tag-airdrop">Airdrop</span></td>
+          <td><span class="tag tag-utm">Yes</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>A5</td>
+          <td>Airdrop — "Open new account, get $15"</td>
+          <td>$15</td>
+          <td>Jan</td>
+          <td>1</td>
+          <td><span class="tag tag-airdrop">Airdrop</span></td>
+          <td><span class="tag tag-utm">Yes</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>A6</td>
+          <td>Quest — "Experience TMGM, rewarded $20"</td>
+          <td>$20</td>
+          <td>Jan – Feb</td>
+          <td>2</td>
+          <td><span class="tag tag-quest">Quest</span> <span class="tag tag-listing">Listing</span></td>
+          <td><span class="tag tag-no-utm">No</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>A7</td>
+          <td>Quest — "Lunar New Year lì xì $22"</td>
+          <td>$22</td>
+          <td>Jan – Feb</td>
+          <td>2</td>
+          <td><span class="tag tag-quest">Quest</span> <span class="tag tag-listing">Listing</span></td>
+          <td><span class="tag tag-no-utm">No</span></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>A8</td>
+          <td>Quest — "Experience TMGM, attractive gifts"</td>
+          <td>Gifts</td>
+          <td>Jan – Feb</td>
+          <td>1</td>
+          <td><span class="tag tag-quest">Quest</span></td>
+          <td><span class="tag tag-no-utm">No</span></td>
+          <td>—</td>
+        </tr>
+        <tr style="background: #f0fdf4;">
+          <td>A9</td>
+          <td>Quest — "Learn to trade, receive gifts"</td>
+          <td>Gifts</td>
+          <td>Mar (current)</td>
+          <td>1</td>
+          <td><span class="tag tag-quest">Quest</span></td>
+          <td><span class="tag tag-no-utm">No</span></td>
+          <td><span class="tag tag-live">LIVE</span> <small style="color:#6b7280;">— Reported by Tran via email, not in CSV</small></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4 style="font-size:0.95rem; font-weight:700; color:var(--dark-blue); margin-bottom:0.75rem; margin-top:1.75rem;">B. <span class="tooltip-wrap">Email-Only Promotions (no matching campaign URL found)<i class="tooltip-icon">?</i><span class="tooltip-content"><strong>What does this mean?</strong>These 4 promotions appeared in email subject lines with specific reward amounts ($15, $25, $4,025, $52), but when cross-checked against all 11 campaign URLs in the CSV, none matched.<br><br><strong>Examples:</strong><ul><li>B1: Email says "Receive $15 on Oct 20" — no campaign URL offering $15 in October</li><li>B2: Email says "$25 for first 20 traders" — no matching Oct campaign URL</li><li>B4: Email says "Receive $52" — no campaign URL anywhere offering $52</li></ul><br><strong>Possible explanations:</strong><ul><li>These were email-only promotions with no landing page</li><li>They had landing pages not documented in the report</li><li>They linked to pages we haven't seen</li></ul></span></span></h4>
+    <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Month</th>
+          <th>Email Title (Vietnamese)</th>
+          <th>Translation</th>
+          <th>Reward Mentioned</th>
+          <th>Impressions</th>
+          <th>Matches a URL?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>B1</td>
+          <td>Oct</td>
+          <td>Nhận 15$ dịp 20/10 cho tất cả anh em trader VnRebates</td>
+          <td>Receive $15 on Oct 20 for all VnRebates traders</td>
+          <td>$15</td>
+          <td>1,410</td>
+          <td><span class="tag tag-no-utm">❌ No match</span></td>
+        </tr>
+        <tr>
+          <td>B2</td>
+          <td>Oct</td>
+          <td>"Ting Ting" ngay 25$ cho 20 traders đầu tiên!</td>
+          <td>"Ting Ting" $25 for first 20 traders!</td>
+          <td>$25</td>
+          <td>942</td>
+          <td><span class="tag tag-no-utm">❌ No match</span></td>
+        </tr>
+        <tr>
+          <td>B3</td>
+          <td>Nov</td>
+          <td>Đừng bỏ lỡ quỹ thưởng 4025$ anh em ơi!</td>
+          <td>Don't miss the $4,025 bonus pool!</td>
+          <td>$4,025</td>
+          <td>—</td>
+          <td><span class="tag tag-no-utm">❌ No match</span></td>
+        </tr>
+        <tr>
+          <td>B4</td>
+          <td>Jan</td>
+          <td>Trải nghiệm sàn xịn - nhận 52$</td>
+          <td>Experience premium broker — receive $52</td>
+          <td>$52</td>
+          <td>75</td>
+          <td><span class="tag tag-no-utm">❌ No match</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4 style="font-size:0.95rem; font-weight:700; color:var(--dark-blue); margin-bottom:0.75rem; margin-top:1.75rem;">C. Competitor Broker Mentions in Emails</h4>
+    <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Month</th>
+          <th>Email Title (Vietnamese)</th>
+          <th>Translation</th>
+          <th>Competitor Broker</th>
+          <th>Impressions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>C1</td>
+          <td>Nov</td>
+          <td>Sắc xanh trở lại, FP Markets có thưởng 1800$</td>
+          <td>FP Markets offers $1,800 bonus</td>
+          <td>FPMarkets</td>
+          <td>339</td>
+        </tr>
+        <tr>
+          <td>C2</td>
+          <td>Nov</td>
+          <td>Bonus 100% tiền nạp từ ICMarkets. Chớp ngay!</td>
+          <td>ICMarkets 100% deposit bonus — grab it now!</td>
+          <td>ICMarkets</td>
+          <td>1,909</td>
+        </tr>
+        <tr>
+          <td>C3</td>
+          <td>Jan</td>
+          <td>Trải nghiệm ICMarkets, FPMarkets</td>
+          <td>Experience ICMarkets, FPMarkets</td>
+          <td>ICMarkets + FPMarkets</td>
+          <td>617</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4 style="font-size:0.95rem; font-weight:700; color:var(--dark-blue); margin-bottom:0.75rem; margin-top:1.75rem;">D. Grand Total Summary</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Count</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Unique campaigns with URLs</td>
+          <td><strong>8</strong></td>
+          <td>PR Articles section (Details CSV)</td>
+        </tr>
+        <tr>
+          <td>Brand article (not a campaign)</td>
+          <td><strong>1</strong></td>
+          <td>PR Articles section (Details CSV)</td>
+        </tr>
+        <tr>
+          <td>Email-only promotions (no URL found)</td>
+          <td><strong>3–4</strong></td>
+          <td>Email Marketing section (Details CSV)</td>
+        </tr>
+        <tr style="background: #f0f4ff;">
+          <td><strong>Total TMGM promotional activities documented</strong></td>
+          <td><strong>12–13</strong></td>
+          <td>Both CSVs combined</td>
+        </tr>
+        <tr>
+          <td>Competitor broker emails (not TMGM campaigns)</td>
+          <td><strong>3</strong></td>
+          <td>Email Marketing section (Details CSV)</td>
+        </tr>
+        <tr>
+          <td>Currently live campaign</td>
+          <td><strong>1</strong></td>
+          <td>Provided by Tran (VnRebates) via email</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note-box">
+      <strong>Note:</strong> The count is "12–13" because one Dec email ("Experience TMGM, grab $25") may correspond to campaign A3 (Dec Airdrop $25), but this has not been confirmed. If they are the same campaign, the total is 12. If they are separate, the total is 13.
+    </div>
+  </div>
+
+  <!-- Section 7: Broker Listing & Academy -->
+  <div class="section">
+    <div class="section-title">Additional Placements</div>
+    <div class="section-subtitle">Standing placements where TMGM appears on VnRebates' platforms</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Placement</th>
+          <th>URL</th>
+          <th>Domain</th>
+          <th>Total Impressions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Broker List Page</td>
+          <td class="url-cell"><a href="https://vnrebates.co/forex-broker" target="_blank">vnrebates.co/forex-broker</a></td>
+          <td>vnrebates.co</td>
+          <td>1,919</td>
+        </tr>
+        <tr>
+          <td>Homepage Broker Display</td>
+          <td class="url-cell"><a href="https://vnrebates.co/" target="_blank">vnrebates.co/</a></td>
+          <td>vnrebates.co</td>
+          <td>21,896</td>
+        </tr>
+        <tr>
+          <td>Trading Academy — Forex Basics</td>
+          <td class="url-cell"><a href="https://vnrebates.io/trading-academy/hoc-dau-tu-forex-co-ban" target="_blank">vnrebates.io/trading-academy/hoc-dau-tu-forex-co-ban</a></td>
+          <td>vnrebates.io</td>
+          <td rowspan="7" style="vertical-align:middle; text-align:center; font-weight:700;">19,357<br><small style="font-weight:400;color:#6b7280;">(combined across 7 courses + 150 sub-links)</small></td>
+        </tr>
+        <tr>
+          <td>Trading Academy — Price Action A-Z</td>
+          <td class="url-cell"><a href="https://vnrebates.io/trading-academy/hoc-price-action-a-z" target="_blank">vnrebates.io/trading-academy/hoc-price-action-a-z</a></td>
+          <td>vnrebates.io</td>
+        </tr>
+        <tr>
+          <td>Trading Academy — Advanced Forex</td>
+          <td class="url-cell"><a href="https://vnrebates.io/trading-academy/hoc-dau-tu-forex-nang-cao" target="_blank">vnrebates.io/trading-academy/hoc-dau-tu-forex-nang-cao</a></td>
+          <td>vnrebates.io</td>
+        </tr>
+        <tr>
+          <td>Video Course — Price Action Volume Master</td>
+          <td class="url-cell"><a href="https://vnrebates.io/trading-academy-video/khoa-hoc-price-action-volume-master" target="_blank">vnrebates.io/trading-academy-video/khoa-hoc-price-action-volume-master</a></td>
+          <td>vnrebates.io</td>
+        </tr>
+        <tr>
+          <td>Video Course — SMC Simplified</td>
+          <td class="url-cell"><a href="https://vnrebates.io/trading-academy-video/khoa-hoc-smc-tinh-gon" target="_blank">vnrebates.io/trading-academy-video/khoa-hoc-smc-tinh-gon</a></td>
+          <td>vnrebates.io</td>
+        </tr>
+        <tr>
+          <td>Video Course — Wyckoff 2.0</td>
+          <td class="url-cell"><a href="https://vnrebates.io/trading-academy-video/khoa-hoc-wyckoff-2" target="_blank">vnrebates.io/trading-academy-video/khoa-hoc-wyckoff-2</a></td>
+          <td>vnrebates.io</td>
+        </tr>
+        <tr>
+          <td>Video Course — Supply & Demand 2.0</td>
+          <td class="url-cell"><a href="https://vnrebates.io/trading-academy-video/khoa-hoc-snd-2.0" target="_blank">vnrebates.io/trading-academy-video/khoa-hoc-snd-2.0</a></td>
+          <td>vnrebates.io</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>VnRebates × TMGM Campaign Analysis — V1 (Neutral) — Prepared March 2026</p>
+    <p>Source: VnRebates Strategic Partner Report (Oct 2025 – Oct 2026), Data as of Feb 28, 2026</p>
+  </div>
+
+</div>
+</body>
+</html>
